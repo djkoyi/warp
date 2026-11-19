@@ -21607,6 +21607,13 @@ impl Workspace {
                 let Some(command) = puente_status::connect_command(&script, code) else {
                     return;
                 };
+                // Reemplaza la pestana activa en vez de agregar una nueva: la nueva pestana con
+                // la conexion se crea primero y luego se cierra la que estaba activa, para que
+                // quede en el mismo lugar donde el usuario hizo clic.
+                let previous_tab_id = self
+                    .tabs
+                    .get(self.active_tab_index)
+                    .map(|tab| tab.pane_group.id());
                 self.add_tab_with_pane_layout(
                     PanesLayout::Template(claude_tabs::claude_pane_template(
                         PathBuf::new(),
@@ -21616,6 +21623,13 @@ impl Workspace {
                     None,
                     ctx,
                 );
+                if let Some(previous_tab_id) = previous_tab_id {
+                    if let Some(previous_index) =
+                        self.tabs.iter().position(|tab| tab.pane_group.id() == previous_tab_id)
+                    {
+                        self.close_tab(previous_index, true, false, ctx);
+                    }
+                }
             }
             PuenteTarget::Escritorio => {
                 if !puente_status::is_valid_code(code) {
