@@ -2523,7 +2523,9 @@ fn render_tab_group_internal(
         } else {
             GROUP_HEADER_VERTICAL_PADDING
         };
-        stack.add_positioned_overlay_child(
+        // Clipped to the scrolled list: when the row is partly scrolled under the control bar,
+        // an unclipped overlay would cover the "+" button.
+        stack.add_positioned_clipped_overlay_child(
             action_buttons,
             OffsetPositioning::offset_from_parent(
                 vec2f(action_button_x_offset, action_button_y_offset),
@@ -2960,7 +2962,7 @@ fn render_grouped_tabs_header(
             .with_height(PIN_INDICATOR_ICON_SIZE)
             .finish();
             let mut stack = Stack::new().with_child(header);
-            stack.add_positioned_overlay_child(
+            stack.add_positioned_clipped_overlay_child(
                 pin_icon,
                 OffsetPositioning::offset_from_parent(
                     vec2f(-PIN_INDICATOR_CORNER_INSET, PIN_INDICATOR_CORNER_INSET),

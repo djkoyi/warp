@@ -172,6 +172,22 @@ impl Stack {
     ) {
         self.add_positioned_child(Overlay::new(child).finish(), positioning);
     }
+
+    /// Add a new child to the stack as an overlay with a specific positioning, clipped to the
+    /// bounds of the layer the stack is painted in.
+    ///
+    /// Use it for overlays that belong to a row of a scrolled list: they still float above the
+    /// row, but are cut at the edge of the scrolled area instead of covering what is outside it.
+    pub fn add_positioned_clipped_overlay_child(
+        &mut self,
+        child: Box<dyn Element>,
+        positioning: OffsetPositioning,
+    ) {
+        self.add_positioned_child(
+            Overlay::clipped_to_active_layer(child).finish(),
+            positioning,
+        );
+    }
 }
 
 impl Element for Stack {

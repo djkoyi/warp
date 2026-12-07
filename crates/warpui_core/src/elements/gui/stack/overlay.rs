@@ -11,11 +11,24 @@ use crate::{
 /// and painting the child within that layer, so that it is drawn above the normal UI elements.
 pub(super) struct Overlay {
     child: Box<dyn Element>,
+    /// When set, the overlay layer keeps the clip bounds of the layer it is painted from, so an
+    /// overlay inside a scrolled area cannot be drawn over what surrounds that area.
+    clip_to_active_layer: bool,
 }
 
 impl Overlay {
     pub fn new(child: Box<dyn Element>) -> Self {
-        Self { child }
+        Self {
+            child,
+            clip_to_active_layer: false,
+        }
+    }
+
+    pub fn clipped_to_active_layer(child: Box<dyn Element>) -> Self {
+        Self {
+            child,
+            clip_to_active_layer: true,
+        }
     }
 }
 
@@ -34,7 +47,12 @@ impl Element for Overlay {
     }
 
     fn paint(&mut self, origin: Vector2F, ctx: &mut PaintContext, app: &AppContext) {
-        ctx.scene.start_overlay_layer(ClipBounds::None);
+        let bounds = if self.clip_to_active_layer {
+            ClipBounds::ActiveLayer
+        } else {
+            ClipBounds::None
+        };
+        ctx.scene.start_overlay_layer(bounds);
         self.child.paint(origin, ctx, app);
         ctx.scene.stop_layer();
     }
