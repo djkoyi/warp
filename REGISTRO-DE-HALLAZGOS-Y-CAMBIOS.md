@@ -4,7 +4,7 @@
 
 | Fecha | Hallazgo | Causa | Estado |
 |---|---|---|---|
-| 2026-12-07 | La pastilla de opciones de una pestaña (menú y cerrar) tapa el botón "+" del panel de pestañas | La pastilla se pinta en una capa flotante sin recorte; cuando la fila queda medio oculta por el desplazamiento de la lista, la pastilla sale del área con scroll y cae sobre la barra de control | Corregido en código (commit eef20ef7); pendiente compilar, instalar y confirmar en pantalla |
+| 2026-12-07 | La pastilla de opciones de una pestaña (menú y cerrar) tapa el botón "+" del panel de pestañas | La pastilla se pinta en una capa flotante sin recorte; cuando la fila queda medio oculta por el desplazamiento de la lista, la pastilla sale del área con scroll y cae sobre la barra de control | Corregido (commit eef20ef7), instalado en la versión 1.2.0 y confirmado en pantalla por Frank el 2026-12-07 |
 
 ## Correcciones
 
@@ -21,5 +21,4 @@
 
 ## Pendientes
 
-- Compilar e instalar la app con la corrección y confirmar en pantalla.
-- Confirmar en una pestaña nueva que el control remoto queda activo.
+- Publicar la versión 1.2.0 en isoft (instaladores y `version.json`), solo con orden.
