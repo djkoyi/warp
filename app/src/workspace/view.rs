@@ -7226,6 +7226,19 @@ impl Workspace {
             );
         }
 
+        // 2c. Folders: a new tab group (named on the spot) to organize tabs by project or topic.
+        if FeatureFlag::GroupedTabs.is_enabled() && ContextFlag::CreateNewSession.is_enabled() {
+            menu_items.push(MenuItem::Separator);
+            menu_items.push(
+                MenuItemFields::new("Nueva carpeta")
+                    .with_on_select_action(WorkspaceAction::SelectNewSessionMenuItem(
+                        NewSessionMenuItem::CreateNewTabGroup,
+                    ))
+                    .with_icon(icons::Icon::Folder)
+                    .into_item(),
+            );
+        }
+
         // 3. Cloud Agent (if flags enabled)
         if is_any_ai_enabled
             && FeatureFlag::AgentView.is_enabled()
@@ -7665,7 +7678,7 @@ impl Workspace {
         let seed_text = group
             .name
             .clone()
-            .unwrap_or_else(|| "New Group".to_string());
+            .unwrap_or_else(|| "Carpeta nueva".to_string());
 
         self.current_workspace_state
             .set_tab_group_being_renamed(group_id);
@@ -10315,9 +10328,9 @@ impl Workspace {
             let mut items = vec![];
             if can_move_up {
                 let label = if is_vertical {
-                    "Move group up"
+                    "Subir carpeta"
                 } else {
-                    "Move group left"
+                    "Mover carpeta a la izquierda"
                 };
                 items.push(
                     MenuItemFields::new(label)
@@ -10327,9 +10340,9 @@ impl Workspace {
             }
             if can_move_down {
                 let label = if is_vertical {
-                    "Move group down"
+                    "Bajar carpeta"
                 } else {
-                    "Move group right"
+                    "Mover carpeta a la derecha"
                 };
                 items.push(
                     MenuItemFields::new(label)
@@ -10342,22 +10355,22 @@ impl Workspace {
 
         let close_section = {
             let mut items = vec![
-                MenuItemFields::new("Close all tabs in group")
+                MenuItemFields::new("Cerrar la carpeta y sus pestañas")
                     .with_on_select_action(WorkspaceAction::CloseTabGroup(group_id))
                     .into_item(),
             ];
             if has_tabs_outside {
                 items.push(
-                    MenuItemFields::new("Close other tabs")
+                    MenuItemFields::new("Cerrar las demás pestañas")
                         .with_on_select_action(WorkspaceAction::CloseTabsOutsideGroup(group_id))
                         .into_item(),
                 );
             }
             if has_tabs_above {
                 let label = if is_vertical {
-                    "Close tabs above"
+                    "Cerrar las pestañas de arriba"
                 } else {
-                    "Close tabs to the left"
+                    "Cerrar las pestañas de la izquierda"
                 };
                 items.push(
                     MenuItemFields::new(label)
@@ -10367,9 +10380,9 @@ impl Workspace {
             }
             if has_tabs_below {
                 let label = if is_vertical {
-                    "Close tabs below"
+                    "Cerrar las pestañas de abajo"
                 } else {
-                    "Close tabs to the right"
+                    "Cerrar las pestañas de la derecha"
                 };
                 items.push(
                     MenuItemFields::new(label)
@@ -10382,9 +10395,9 @@ impl Workspace {
 
         let pin_section = if FeatureFlag::PinnedTabs.is_enabled() {
             let (label, action) = if self.tab_groups.get(&group_id).is_some_and(|g| g.pinned) {
-                ("Unpin group", WorkspaceAction::UnpinTabGroup(group_id))
+                ("Soltar carpeta", WorkspaceAction::UnpinTabGroup(group_id))
             } else {
-                ("Pin group", WorkspaceAction::PinTabGroup(group_id))
+                ("Fijar carpeta", WorkspaceAction::PinTabGroup(group_id))
             };
             vec![
                 MenuItemFields::new(label)
@@ -10413,16 +10426,16 @@ impl Workspace {
         for section_items in [
             pin_section,
             vec![
-                MenuItemFields::new("Ungroup tabs")
+                MenuItemFields::new("Deshacer carpeta (conserva las pestañas)")
                     .with_on_select_action(WorkspaceAction::UngroupTabs(group_id))
                     .into_item(),
-                MenuItemFields::new("New tab in group")
+                MenuItemFields::new("Nueva pestaña en la carpeta")
                     .with_on_select_action(WorkspaceAction::NewTabInGroup(group_id))
                     .into_item(),
             ],
             move_section,
             vec![
-                MenuItemFields::new("Rename")
+                MenuItemFields::new("Cambiar nombre")
                     .with_on_select_action(WorkspaceAction::RenameTabGroup(group_id))
                     .into_item(),
             ],
@@ -20765,7 +20778,7 @@ impl Workspace {
         let title = group
             .name
             .clone()
-            .unwrap_or_else(|| "New Group".to_string());
+            .unwrap_or_else(|| "Carpeta nueva".to_string());
         let show_header_pin = FeatureFlag::PinnedTabs.is_enabled() && group.pinned;
         let normal_right_pad = if is_collapsed { 8. } else { 9. };
 

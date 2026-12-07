@@ -1260,7 +1260,7 @@ fn group_display_name_uses_the_group_name_when_set() {
 
 #[test]
 fn group_display_name_falls_back_to_the_untitled_header_text() {
-    assert_eq!(group_display_name(&tab_group(None)), "New Group");
+    assert_eq!(group_display_name(&tab_group(None)), "Carpeta nueva");
 }
 
 #[test]
@@ -1388,7 +1388,7 @@ fn matched_group_ids_matches_the_untitled_group_placeholder() {
     let id = group.id;
     let groups = tab_groups_map(vec![group]);
 
-    assert_eq!(matched_group_ids(&groups, "new group"), HashSet::from([id]));
+    assert_eq!(matched_group_ids(&groups, "carpeta nueva"), HashSet::from([id]));
 }
 
 #[test]
@@ -1474,7 +1474,7 @@ fn group_name_highlights_do_not_use_fuzzy_matching() {
 #[test]
 fn group_name_highlights_match_untitled_fallback() {
     assert_eq!(
-        group_name_highlight_indices(&group_display_name(&tab_group(None)), "group"),
-        vec![4, 5, 6, 7, 8]
+        group_name_highlight_indices(&group_display_name(&tab_group(None)), "nueva"),
+        vec![8, 9, 10, 11, 12]
     );
 }

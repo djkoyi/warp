@@ -2695,7 +2695,7 @@ fn test_selecting_rename_from_tab_group_context_menu_preserves_editor_focus() {
         });
 
         menu.update(&mut app, |menu, ctx| {
-            assert!(menu.set_selected_by_name("Rename", ctx));
+            assert!(menu.set_selected_by_name("Cambiar nombre", ctx));
             menu.handle_action(&MenuAction::Enter, ctx);
         });
 

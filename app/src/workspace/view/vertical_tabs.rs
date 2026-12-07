@@ -2848,9 +2848,9 @@ fn render_grouped_tabs_header(
                 .finish()
         };
     let subtitle_text = if member_count == 1 {
-        "1 tab".to_string()
+        "1 pestaña".to_string()
     } else {
-        format!("{member_count} tabs")
+        format!("{member_count} pestañas")
     };
     let subtitle = Text::new_inline(subtitle_text, font_family, 10.)
         .with_clip(ClipConfig::ellipsis())
@@ -4091,7 +4091,7 @@ fn should_show_tab_group_header(
 }
 
 /// Header text for a tab group the user has never named.
-const UNTITLED_GROUP_NAME: &str = "New Group";
+const UNTITLED_GROUP_NAME: &str = "Carpeta nueva";
 
 /// The group title as displayed in the panel header, including the fallback
 /// used for a group the user has never named. Search matches against this so a
